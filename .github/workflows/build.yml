@@ -1,3 +1,4 @@
+# Build workflow for the Internet Chaos Fabric mod
 name: Build Internet Chaos Mod
 
 on:
