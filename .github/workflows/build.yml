@@ -30,6 +30,16 @@ jobs:
           unzip -q InternetChaos-0.1-source.zip -d .
           test -f InternetChaos-0.1/build.gradle
 
+      - name: Configure repositories for Fabric Loom
+        run: |
+          cd InternetChaos-0.1
+          for f in settings.gradle settings.gradle.kts; do
+            if [ -f "$f" ]; then
+              sed -i 's/RepositoriesMode.PREFER_SETTINGS/RepositoriesMode.PREFER_PROJECT/g' "$f"
+              sed -i 's/RepositoriesMode.FAIL_ON_PROJECT_REPOS/RepositoriesMode.PREFER_PROJECT/g' "$f"
+            fi
+          done
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
